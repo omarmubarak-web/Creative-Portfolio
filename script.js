@@ -1,5 +1,27 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
+const themeToggle = document.querySelector(".theme-toggle");
+
+const savedTheme = localStorage.getItem("literary-theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+}
+
+function updateThemeLabel() {
+  const isLight = document.body.classList.contains("light");
+  const label = isLight ? "تفعيل الوضع الليلي" : "تفعيل الوضع النهاري";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f3eddf" : "#071d17";
+}
+
+updateThemeLabel();
+
+themeToggle.addEventListener("click", () => {
+  const isLight = document.body.classList.toggle("light");
+  localStorage.setItem("literary-theme", isLight ? "light" : "dark");
+  updateThemeLabel();
+});
 
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
