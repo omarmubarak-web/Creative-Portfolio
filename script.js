@@ -12,7 +12,7 @@ function updateThemeLabel() {
   const label = isLight ? "تفعيل الوضع الليلي" : "تفعيل الوضع النهاري";
   themeToggle.setAttribute("aria-label", label);
   themeToggle.setAttribute("title", label);
-  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f3eddf" : "#071d17";
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#eee9df" : "#090909";
 }
 
 updateThemeLabel();
