@@ -64,13 +64,23 @@ body.light .theme-toggle .moon-icon { display: none; }
 body.light .theme-toggle .sun-icon { display: block; }
 
 .letter-field { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
-.floating-letter { position: absolute; color: color-mix(in srgb, var(--turquoise) 13%, transparent); font-family: var(--serif); font-size: clamp(42px, 7vw, 88px); animation: letter-drift 12s ease-in-out infinite; }
-.letter-one { top: 16%; right: 7%; }
-.letter-two { top: 47%; right: 30%; animation-delay: -3s; }
-.letter-three { top: 72%; right: 82%; animation-delay: -7s; }
-.letter-four { top: 25%; left: 8%; animation-delay: -5s; }
-.letter-five { top: 65%; left: 23%; animation-delay: -9s; }
-.letter-six { top: 86%; left: 67%; animation-delay: -2s; }
+.floating-letter {
+  position: absolute;
+  color: color-mix(in srgb, var(--rust) 18%, transparent);
+  font-family: "Rakkas", "Aref Ruqaa", var(--serif);
+  font-size: clamp(150px, 21vw, 330px);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--rust) 8%, transparent);
+  filter: blur(.15px);
+  animation: letter-drift 12s ease-in-out infinite;
+}
+.letter-one { top: 9%; right: -3%; }
+.letter-two { top: 39%; right: 24%; animation-delay: -3s; }
+.letter-three { top: 66%; right: 78%; animation-delay: -7s; }
+.letter-four { top: 18%; left: 3%; animation-delay: -5s; }
+.letter-five { top: 58%; left: 16%; animation-delay: -9s; }
+.letter-six { top: 79%; left: 58%; animation-delay: -2s; }
 @keyframes letter-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); } 50% { transform: translate3d(12px, -20px, 0) rotate(7deg); } }
 main, .site-footer { position: relative; z-index: 1; }
 
@@ -294,6 +304,13 @@ h1 em, h2 em { color: var(--rust); font-weight: 400; }
 
 @media (max-width: 720px) {
   .section-wrap, .site-header, .site-footer { width: min(100% - 40px, 540px); }
+  .floating-letter { font-size: clamp(110px, 38vw, 170px); }
+  .letter-one { top: 8%; right: -18%; }
+  .letter-two { top: 38%; right: 5%; }
+  .letter-three { top: 68%; right: 58%; }
+  .letter-four { top: 22%; left: -13%; }
+  .letter-five { top: 54%; left: -2%; }
+  .letter-six { top: 82%; left: 48%; }
   .site-header { position: relative; height: 73px; }
   .menu-toggle { display: grid; gap: 5px; place-content: center; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; }
   .menu-toggle span { display: block; width: 17px; height: 1px; background: var(--ink); }
