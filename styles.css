@@ -111,6 +111,87 @@ h1 em, h2 em { color: var(--rust); font-weight: 400; }
 .book-details p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
 .books-link { margin-top: 17px; }
 
+.poem-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--green) 72%, var(--paper-deep)), var(--paper-deep));
+  border-block: 1px solid var(--line);
+}
+.poem-section::before,
+.poem-section::after {
+  content: "ع";
+  position: absolute;
+  color: color-mix(in srgb, var(--rust) 11%, transparent);
+  font-family: var(--serif);
+  font-size: 280px;
+  line-height: 1;
+  pointer-events: none;
+}
+.poem-section::before { top: -65px; right: -38px; transform: rotate(-8deg); }
+.poem-section::after { content: "ش"; bottom: -95px; left: -30px; transform: rotate(9deg); }
+.poem-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  padding-block: 96px 104px;
+}
+.poem-heading { position: sticky; top: 110px; }
+.poem-heading .eyebrow { margin-bottom: 14px; }
+.poem-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.poem-card {
+  position: relative;
+  min-width: 0;
+  padding: 58px clamp(28px, 6vw, 72px) 62px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  box-shadow: 16px 16px 0 color-mix(in srgb, var(--green-dark) 55%, transparent);
+}
+.poem-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+.poem-ornament {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 22px;
+  color: var(--rust);
+  font-size: 20px;
+  text-align: center;
+}
+.poem-verses {
+  position: relative;
+  z-index: 1;
+  columns: 2;
+  column-gap: clamp(34px, 5vw, 62px);
+  column-rule: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 2.05;
+}
+.poem-verses p {
+  break-inside: avoid;
+  margin: 0 0 28px;
+  color: var(--ink);
+}
+.poem-verses p:first-child {
+  color: var(--rust);
+  font-size: 1.12em;
+}
+
 .milestones { padding-block: 0 105px; }
 .milestone-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 16px; margin-top: 36px; }
 .milestone-card { position: relative; min-width: 0; margin: 0; overflow: hidden; background: var(--paper-deep); }
@@ -185,6 +266,12 @@ h1 em, h2 em { color: var(--rust); font-weight: 400; }
   .cover-author { bottom: 17px; font-size: 8px; }
   .book-details { display: block; }
   .book-details p { margin-top: 5px; }
+  .poem-shell { grid-template-columns: 1fr; gap: 28px; padding-block: 66px 72px; }
+  .poem-heading { position: relative; top: auto; }
+  .poem-heading h2 { font-size: 46px; }
+  .poem-card { padding: 43px 28px 48px; box-shadow: 8px 8px 0 color-mix(in srgb, var(--green-dark) 55%, transparent); }
+  .poem-verses { columns: 1; font-size: 18px; line-height: 2.05; }
+  .poem-verses p { margin-bottom: 24px; }
   .video-inner { grid-template-columns: 50px 1fr; gap: 18px; padding-block: 34px; }
   .video-symbol { width: 48px; height: 48px; font-size: 14px; }
   .video-inner h2 { font-size: 31px; }
