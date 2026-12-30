@@ -80,7 +80,7 @@ h1, h2, h3, p { margin-top: 0; }
 .hero h1.hero-nameplate {
   position: relative;
   width: min(100%, 560px);
-  aspect-ratio: 2.5;
+  aspect-ratio: 2.6;
   margin-bottom: 21px;
   overflow: hidden;
 }
